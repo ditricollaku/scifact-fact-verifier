@@ -1,0 +1,52 @@
+# Final configuration selected in notebooks/01-data-pipeline.ipynb (all choices made on Validation).
+seed: 42
+
+paths:
+  raw_dir: data/raw
+  processed_dir: data/processed
+  models_dir: models
+  reports_dir: reports
+
+data:
+  scifact_url: https://scifact.s3-us-west-2.amazonaws.com/release/latest/data.tar.gz
+  val_size: 0.15
+
+retrieval:
+  dense_model: BAAI/bge-base-en-v1.5
+  query_prefix: "Represent this sentence for searching relevant passages: "
+  embeddings_cache: data/processed/corpus_bge_base_embs.npy
+  w_dense: 1.0          # Val sweep selected pure dense retrieval
+  k0: 60
+  top_k_docs: 20
+
+selector:
+  base_model: cross-encoder/ms-marco-MiniLM-L-6-v2
+  path: models/sentence_selector_best   # local dir or Hugging Face Hub id
+  top_n_docs: 3
+  max_len: 256
+  lr: 3.0e-5
+  epochs: 4
+  batch_size: 32
+  pos_weight_cap: 6.0
+
+verifier:
+  base_model: MoritzLaurer/DeBERTa-v3-base-mnli-fever-anli
+  path: models/deberta_verifier_best    # local dir or Hugging Face Hub id
+  top_k_sents: 2
+  max_len: 320
+  lr: 2.0e-5
+  epochs: 4
+  batch_size: 8
+  grad_accum: 2
+  label_smoothing: 0.05
+  max_hard_negs: 140
+  seed: 2025            # best-Validation seed of the 3-seed run
+
+inference:
+  min_claim_words: 3
+  max_claim_chars: 500
+
+hub:  # Hugging Face Hub repos used by data/scripts/download_assets.py
+  selector_repo: ditricollaku/scifact-sentence-selector
+  verifier_repo: ditricollaku/scifact-deberta-verifier
+  assets_repo: ditricollaku/scifact-fv-assets   # dataset repo: corpus.parquet + BGE embeddings

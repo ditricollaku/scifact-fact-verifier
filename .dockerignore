@@ -1,0 +1,11 @@
+.git
+**/__pycache__
+.pytest_cache
+.ipynb_checkpoints
+models/sentence_selector_best/
+models/deberta_verifier_best/
+data/raw/
+data/processed/
+notebooks/
+reports/
+*.zip

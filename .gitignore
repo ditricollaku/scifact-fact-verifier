@@ -1,0 +1,17 @@
+# Large or regenerable artefacts (models are on the Hugging Face Hub)
+models/*
+!models/__init__.py
+!models/baseline.py
+!models/advanced.py
+!models/utils.py
+data/raw/
+data/processed/
+*.npy
+*.parquet
+*.zip
+
+# Python / notebooks
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+.pytest_cache/

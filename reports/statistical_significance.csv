@@ -1,0 +1,5 @@
+Comparison (Final v2 vs.),v2 Right / Other Wrong (n01),v2 Wrong / Other Right (n10),McNemar p-value,Significant (p<0.05)
+Baseline 1: TF-IDF + LogReg,89,28,1.3661272708326289e-08,Yes
+Baseline 2: DistilBERT (FT),113,24,5.247371793292725e-15,Yes
+Baseline 3: Zero-Shot DeBERTa-NLI,45,19,0.0015627893448280279,Yes
+Verifier v1: DeBERTa-NLI (Standard FT),20,16,0.617719317029696,No
