@@ -222,7 +222,7 @@ docker run -p 8501:8501 nlp-project
 # then open http://localhost:8501
 ```
 
-The image is CPU-only and runs as a non-root user. The build downloads the models, corpus and embeddings from the Hugging Face Hub, and the app then runs fully offline (`HF_HUB_OFFLINE=1`), so the container needs no further setup. The [live demo](https://huggingface.co/spaces/ditricollaku/scifact-claim-verifier) is built from this same Dockerfile, which confirms that it builds and runs.
+The image is CPU-only and runs as a non-root user. The build downloads the models, corpus and embeddings from the Hugging Face Hub, and the app then runs fully offline (`HF_HUB_OFFLINE=1`), so the container needs no further setup. The [live demo](https://huggingface.co/spaces/ditricollaku/scifact-claim-verifier) is built from this same Dockerfile, which confirms that it builds and runs. Tested with Docker Desktop on macOS: the image builds in about 6 minutes and the app runs at http://localhost:8501.
 
 ---
 
