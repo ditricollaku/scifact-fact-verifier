@@ -3,6 +3,17 @@
 **NLP Final Project, Option 2: Fact Verification with Evidence Retrieval**
 Author: Ditri Çollaku · Course: Natural Language Processing (CentraleSupélec)
 
+[![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/ditricollaku/scifact-fact-verifier/blob/main/notebooks/01-data-pipeline.ipynb)
+[![Open in Hugging Face Spaces](https://huggingface.co/datasets/huggingface/badges/resolve/main/open-in-hf-spaces-md.svg)](https://huggingface.co/spaces/ditricollaku/scifact-claim-verifier)
+[![Model on Hugging Face](https://huggingface.co/datasets/huggingface/badges/resolve/main/model-on-hf-md.svg)](https://huggingface.co/ditricollaku/scifact-deberta-verifier)
+
+- **Try it live:** [SciFact Claim Verifier on Hugging Face Spaces](https://huggingface.co/spaces/ditricollaku/scifact-claim-verifier), no installation needed.
+- **Reproduce the experiments:** open the [notebook in Google Colab](https://colab.research.google.com/github/ditricollaku/scifact-fact-verifier/blob/main/notebooks/01-data-pipeline.ipynb) (Runtime → Change runtime type → **T4 GPU**, then Run all).
+
+<p align="center">
+  <img src="docs/images/demo_verdict.png" alt="SciFact Claim Verifier demo: verdict and class probabilities" width="850">
+</p>
+
 ---
 
 ## Overview
@@ -47,6 +58,8 @@ pip install -r requirements.txt
 # Download the trained models, corpus and precomputed embeddings from the Hugging Face Hub
 python data/scripts/download_assets.py
 ```
+
+**Run the notebook instead (no local setup):** the notebook detects Kaggle, Google Colab or a local Jupyter session automatically. In [Colab](https://colab.research.google.com/github/ditricollaku/scifact-fact-verifier/blob/main/notebooks/01-data-pipeline.ipynb), select a **T4 GPU** runtime, add a first cell with `!pip install -q rank-bm25 streamlit` (the two packages Colab does not pre-install), then run all cells. Run all stops at the Hugging Face upload cell in Part 7: that cell and the GitHub push cell use Kaggle secrets and are only needed by the authors to publish the models.
 
 Trained models: [`ditricollaku/scifact-sentence-selector`](https://huggingface.co/ditricollaku/scifact-sentence-selector), [`ditricollaku/scifact-deberta-verifier`](https://huggingface.co/ditricollaku/scifact-deberta-verifier). Corpus assets: [`ditricollaku/scifact-fv-assets`](https://huggingface.co/datasets/ditricollaku/scifact-fv-assets).
 
@@ -179,10 +192,23 @@ Deployed checkpoint (seed 2025): Macro-F1 0.729, 95% bootstrap CI [0.674, 0.779]
 
 ## Demo
 
+**Live demo:** https://huggingface.co/spaces/ditricollaku/scifact-claim-verifier (free CPU hardware; if the Space has been asleep, the first load takes about a minute).
+
+Run it locally:
+
 ```bash
 streamlit run app.py
 # then open http://localhost:8501
 ```
+
+| Verdict and class probabilities | Evidence and highlighted abstracts |
+|---|---|
+| <img src="docs/images/demo_verdict.png" alt="Verdict, confidence and class probabilities" width="420"> | <img src="docs/images/demo_evidence.png" alt="Selected evidence sentences and highlighted retrieved abstract" width="420"> |
+
+<p align="center">
+  <img src="docs/images/demo_performance.png" alt="Per-stage latency and model sizes" width="700"><br>
+  <em>Performance panel: per-stage latency and model sizes on the Hugging Face Space (CPU).</em>
+</p>
 
 Features: free-text claim input with example claims; real-time verdict; class-probability bars and a low-confidence warning; the evidence sentences with their selector probabilities; the retrieved abstracts with evidence highlighted in green and other top candidates in yellow; per-stage latency and model sizes; friendly errors for empty, too-short or too-long input. On a T4 GPU one claim takes ~0.7 s end-to-end (retrieval 0.22 s, selection 0.17 s, verification 0.27 s).
 
@@ -196,7 +222,7 @@ docker run -p 8501:8501 nlp-project
 # then open http://localhost:8501
 ```
 
-The image is CPU-only. The build downloads the models, corpus and embeddings from the Hugging Face Hub, so the container needs no further setup.
+The image is CPU-only and runs as a non-root user. The build downloads the models, corpus and embeddings from the Hugging Face Hub, and the app then runs fully offline (`HF_HUB_OFFLINE=1`), so the container needs no further setup. The [live demo](https://huggingface.co/spaces/ditricollaku/scifact-claim-verifier) is built from this same Dockerfile, which confirms that it builds and runs.
 
 ---
 
@@ -215,7 +241,7 @@ Unit tests cover preprocessing and integrity checks, BM25/RRF retrieval, model f
 ```
 scifact-fact-verifier/
 ├── app.py                      # Streamlit demo
-├── Dockerfile
+├── Dockerfile                  # CPU image, also used by the Hugging Face Space
 ├── requirements.txt            # pinned (training environment)
 ├── requirements-docker.txt     # CPU demo image (PyTorch installed separately)
 ├── configs/
@@ -234,8 +260,10 @@ scifact-fact-verifier/
 │   ├── training.py
 │   ├── evaluation.py
 │   └── inference.py            # FactVerificationPipeline
+├── docs/
+│   └── images/                 # demo screenshots
 ├── notebooks/
-│   └── 01-data-pipeline.ipynb  # full experiments
+│   └── 01-data-pipeline.ipynb  # full experiments (Kaggle / Colab / local)
 ├── reports/                    # figures and CSV results
 ├── tests/
 │   └── test_model.py
