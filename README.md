@@ -1,6 +1,6 @@
 # Scientific Fact Verification with Evidence Retrieval (SciFact)
 
-**NLP Final Project, Option 2: Fact Verification with Evidence Retrieval**
+**NLP Final Project, Option 2: Fact Verification with Evidence Retrieval**  
 Author: Ditri Çollaku · Course: Natural Language Processing (CentraleSupélec)
 
 [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/ditricollaku/scifact-fact-verifier/blob/main/notebooks/01-data-pipeline.ipynb)
