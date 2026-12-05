@@ -210,7 +210,7 @@ streamlit run app.py
   <em>Performance panel: per-stage latency and model sizes on the Hugging Face Space (CPU).</em>
 </p>
 
-Features: free-text claim input with example claims; real-time verdict; class-probability bars and a low-confidence warning; the evidence sentences with their selector probabilities; the retrieved abstracts with evidence highlighted in green and other top candidates in yellow; per-stage latency and model sizes; friendly errors for empty, too-short or too-long input. On a T4 GPU one claim takes ~0.7 s end-to-end (retrieval 0.22 s, selection 0.17 s, verification 0.27 s).
+Features: free-text claim input with example claims; real-time verdict; class-probability bars and a low-confidence warning; the evidence sentences with their selector probabilities; the retrieved abstracts with evidence highlighted in green and other top candidates in yellow; per-stage latency and model sizes; friendly errors for empty, too-short or too-long input. On a T4 GPU one claim takes ~0.7 s end-to-end; on the free CPU Space it takes ~1–1.5 s, mostly sentence selection.
 
 ---
 
